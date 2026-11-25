@@ -53,6 +53,32 @@ public class TaiKhoanDAO implements CrudDAO<TaiKhoan, Integer> {
 		return 0;
 	}
 
+	// Tim tai khoan theo ten dang nhap
+	public TaiKhoan findByTenDangNhap(String tenDangNhap) {
+
+	    String sql = "SELECT * FROM TAI_KHOAN WHERE TenDangNhap = ?";
+
+	    try (Connection conn = JdbcUtil.getConnection();
+	         ResultSet rs = JdbcUtil.executeQuery(conn, sql, tenDangNhap)) {
+
+	        if (rs.next()) {
+	            return new TaiKhoan(
+	                rs.getInt("MaTK"),
+	                rs.getString("TenDangNhap"),
+	                rs.getString("MatKhau"),
+	                rs.getString("VaiTro"),
+	                rs.getBoolean("TrangThai"),
+	                rs.getInt("MaNV")
+	            );
+	        }
+
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
+
+	    return null;
+	}
+
 	// Lay danh sach tai khoan
 	@Override
 	public List<TaiKhoan> findAll() {
@@ -62,8 +88,13 @@ public class TaiKhoanDAO implements CrudDAO<TaiKhoan, Integer> {
 		try (Connection conn = JdbcUtil.getConnection(); ResultSet rs = JdbcUtil.executeQuery(conn, sql)) {
 
 			while (rs.next()) {
-				TaiKhoan tk = new TaiKhoan(rs.getInt("MaTK"), rs.getString("TenDangNhap"), rs.getString("MatKhau"),
-						rs.getString("VaiTro"), rs.getBoolean("TrangThai"), rs.getInt("MaNV"));
+				TaiKhoan tk = new TaiKhoan(
+						rs.getInt("MaTK"),
+						rs.getString("TenDangNhap"),
+						rs.getString("MatKhau"),
+						rs.getString("VaiTro"),
+						rs.getBoolean("TrangThai"),
+						rs.getInt("MaNV"));
 
 				list.add(tk);
 			}
@@ -81,8 +112,13 @@ public class TaiKhoanDAO implements CrudDAO<TaiKhoan, Integer> {
 		try (Connection conn = JdbcUtil.getConnection(); ResultSet rs = JdbcUtil.executeQuery(conn, sql, id)) {
 
 			if (rs.next()) {
-				return new TaiKhoan(rs.getInt("MaTK"), rs.getString("TenDangNhap"), rs.getString("MatKhau"),
-						rs.getString("VaiTro"), rs.getBoolean("TrangThai"), rs.getInt("MaNV"));
+				return new TaiKhoan(
+						rs.getInt("MaTK"),
+						rs.getString("TenDangNhap"),
+						rs.getString("MatKhau"),
+						rs.getString("VaiTro"),
+						rs.getBoolean("TrangThai"),
+						rs.getInt("MaNV"));
 			}
 		} catch (Exception e) {
 			e.printStackTrace();

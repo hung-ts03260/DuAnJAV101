@@ -96,3 +96,93 @@ CREATE TABLE CHI_TIET_HOA_DON (
     CONSTRAINT CK_CTHD_ThanhTien CHECK (ThanhTien = SoLuong * DonGia)
 );
 SELECT * FROM DANH_MUC;
+
+
+INSERT INTO NHAN_VIEN
+(HoTen, GioiTinh, NgaySinh, SoDienThoai, DiaChi, TrangThai)
+VALUES
+(N'Trần Đình Hùng', 1, '2009-04-10', '0814840004', N'TP.HCM', 1),
+(N'Nguyễn Khánh Duy', 1, '2009-09-18', '0903333444', N'TP.HCM', 1);
+
+
+-- 2. THEM TAI KHOAN
+-- Mat khau da duoc bam PBKDF2
+INSERT INTO TAI_KHOAN
+(TenDangNhap, MatKhau, VaiTro, TrangThai, MaNV)
+VALUES
+('admin',
+ 'abc@123',
+ 'QUAN_LY', 1, 1),
+
+('hung',
+ 'hung123',
+ 'NHAN_VIEN', 1, 2);
+
+
+-- 3. THEM DANH MUC
+INSERT INTO DANH_MUC
+(TenDM, MoTa, NgayTao, TrangThai)
+VALUES
+(N'Giày bóng đá', N'Giày dành cho bóng đá', GETDATE(), 1),
+(N'Giày chạy bộ', N'Giày dành cho chạy bộ', GETDATE(), 1),
+(N'Giày bóng rổ', N'Giày dành cho bóng rổ', GETDATE(), 1);
+
+
+-- 4. THEM SAN PHAM
+INSERT INTO SAN_PHAM
+(TenSP, MaDM, ThuongHieu, GiaBan, HinhAnh, TrangThai)
+VALUES
+(N'Nike Mercurial Vapor', 2, N'Nike', 1800000, 'mercurial.jpg', 1),
+(N'Adidas Predator Club', 2, N'Adidas', 1500000, 'predator.jpg', 1),
+(N'Nike Pegasus', 3, N'Nike', 2200000, 'pegasus.jpg', 1),
+(N'Adidas Duramo', 3, N'Adidas', 1200000, 'duramo.jpg', 1),
+(N'Nike Precision', 4, N'Nike', 1900000, 'precision.jpg', 1),
+(N'UA Lockdown', 4, N'Under Armour', 1600000, 'lockdown.jpg', 1);
+
+-- 5. THEM KICH CO
+INSERT INTO KICH_CO
+(KichCo, TrangThai)
+VALUES
+(39, 1),
+(40, 1),
+(41, 1),
+(42, 1),
+(43, 1);
+-- 6. THEM SAN PHAM THEO KICH CO
+INSERT INTO SAN_PHAM_KICH_CO
+(MaSP, MaKichCo, SoLuongTon, NgayCapNhat, TrangThai)
+VALUES
+(6, 2, 10, GETDATE(), 1),
+(6, 3, 8, GETDATE(), 1),
+(7, 2, 7, GETDATE(), 1),
+(7, 4, 6, GETDATE(), 1),
+(8, 1, 8, GETDATE(), 1),
+(8, 2, 10, GETDATE(), 1),
+(9, 3, 12, GETDATE(), 1),
+(9, 4, 5, GETDATE(), 1),
+(10, 4, 9, GETDATE(), 1),
+(10, 5, 5, GETDATE(), 1),
+(11, 3, 7, GETDATE(), 1),
+(11, 4, 6, GETDATE(), 1);
+-- 7. THEM HOA DON
+INSERT INTO HOA_DON
+(MaNV, NgayLap, TongTien, TienKhachDua, TienThua, TrangThai)
+VALUES
+(2, GETDATE(), 4000000, 4500000, 500000, 1),
+(2, GETDATE(), 1800000, 2000000, 200000, 1);
+-- 8. THEM CHI TIET HOA DON
+INSERT INTO CHI_TIET_HOA_DON
+(MaHD, MaSPKC, SoLuong, DonGia, ThanhTien)
+VALUES
+(1, 4, 1, 1800000, 1800000),
+(1, 9, 1, 2200000, 2200000),
+(2, 4, 1, 1800000, 1800000);
+
+SELECT*FROM SAN_PHAM;
+SELECT*FROM TAI_KHOAN;
+SELECT*FROM KICH_CO;
+SELECT*FROM HOA_DON;
+SELECT*FROM SAN_PHAM_KICH_CO;
+SELECT*FROM CHI_TIET_HOA_DON;
+SELECT*FROM NHAN_VIEN;
+SELECT*FROM DANH_MUC;
