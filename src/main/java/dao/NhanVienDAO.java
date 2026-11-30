@@ -7,6 +7,8 @@ import java.util.List;
 
 import entity.NhanVien;
 import util.JdbcUtil;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 
 public class NhanVienDAO implements CrudDAO<NhanVien, Integer> {
 
@@ -85,5 +87,46 @@ public class NhanVienDAO implements CrudDAO<NhanVien, Integer> {
 			e.printStackTrace();
 		}
 		return null;
+	}
+	public boolean setActive(int maNV, boolean active) throws SQLException {
+
+	    try (Connection conn = JdbcUtil.getConnection()) {
+	        conn.setAutoCommit(false);
+
+	        try {
+	            String sqlNV =
+	                "UPDATE NHAN_VIEN SET TrangThai = ? WHERE MaNV = ?";
+
+	            int result;
+
+	            try (PreparedStatement ps = conn.prepareStatement(sqlNV)) {
+	                ps.setBoolean(1, active);
+	                ps.setInt(2, maNV);
+	                result = ps.executeUpdate();
+	            }
+
+	            if (result == 0) {
+	                conn.rollback();
+	                return false;
+	            }
+
+	            // Khóa hoặc mở lại tài khoản liên quan
+	            String sqlTK =
+	                "UPDATE TAI_KHOAN SET TrangThai = ? WHERE MaNV = ?";
+
+	            try (PreparedStatement ps = conn.prepareStatement(sqlTK)) {
+	                ps.setBoolean(1, active);
+	                ps.setInt(2, maNV);
+	                ps.executeUpdate();
+	            }
+
+	            conn.commit();
+	            return true;
+
+	        } catch (SQLException e) {
+	            conn.rollback();
+	            throw e;
+	        }
+	    }
 	}
 }

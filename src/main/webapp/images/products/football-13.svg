@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="480" viewBox="0 0 700 480" role="img" aria-label="Hinh minh hoa Mizuno Monarcida Select">
+<defs>
+<linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#082f49"/><stop offset="1" stop-color="#101827"/></linearGradient>
+<linearGradient id="shoe" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0ea5e9"/><stop offset="1" stop-color="#fef08a"/></linearGradient>
+<filter id="shadow"><feDropShadow dx="0" dy="17" stdDeviation="14" flood-color="#000" flood-opacity=".35"/></filter>
+</defs>
+<rect width="700" height="480" rx="28" fill="url(#bg)"/>
+<circle cx="560" cy="90" r="128" fill="#0ea5e9" opacity=".13"/><circle cx="85" cy="360" r="150" fill="#0ea5e9" opacity=".09"/>
+<path d="M60 338 L635 338" stroke="#ffffff" stroke-opacity=".20" stroke-width="2"/>
+<g filter="url(#shadow)" transform="translate(0,18) rotate(-5 350 245)">
+ <path d="M118 265 C148 248 178 223 205 193 L259 188 Q287 202 311 231 Q365 279 430 284 L500 277 Q543 282 589 311 Q609 324 600 339 Q592 351 560 351 L165 352 Q102 345 93 323 Q87 299 118 265 Z" fill="url(#shoe)" stroke="#ffffff" stroke-opacity=".55" stroke-width="3"/>
+ <path d="M110 315 Q280 329 420 323 Q520 321 604 325 L604 347 Q570 361 510 360 L168 361 Q113 352 100 337 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="4"/>
+ <path d="M162 347 Q350 359 562 347" fill="none" stroke="#082f49" stroke-opacity=".35" stroke-width="6"/>
+ <path d="M218 194 Q268 217 306 274 L430 286" fill="none" stroke="#082f49" stroke-opacity=".65" stroke-width="7"/>
+ <path d="M226 222 L293 224 M239 236 L308 238 M254 250 L320 252 M272 265 L333 267" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+ <path d="M380 300 Q410 289 444 289 M453 290 Q481 285 506 289" stroke="#082f49" opacity=".43" stroke-width="12" fill="none" stroke-linecap="round"/>
+ <path d="M133 293 Q159 289 184 265" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".6"/>
+</g>
+<text x="39" y="54" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="19" letter-spacing="2">BÓNG ĐÁ</text>
+<text x="39" y="401" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="24">Mizuno Monarcida Select</text>
+<text x="40" y="437" fill="#fef08a" font-family="Arial,Helvetica,sans-serif" font-size="16">Mizuno · ẢNH MINH HỌA · LAB 5</text>
+<text x="637" y="57" text-anchor="end" fill="#fef08a" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700">#13</text>
+</svg>
