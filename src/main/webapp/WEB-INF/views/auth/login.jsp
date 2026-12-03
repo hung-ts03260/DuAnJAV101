@@ -3,8 +3,14 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đăng nhập - Quản lý bán giày</title>
+
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
             background: #f2f4f7;
@@ -19,6 +25,7 @@
             background: white;
             padding: 35px;
             width: 350px;
+            max-width: 92%;
             border-radius: 10px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
@@ -37,7 +44,6 @@
         input {
             width: 100%;
             padding: 10px;
-            box-sizing: border-box;
             border: 1px solid #ccc;
             border-radius: 5px;
         }
@@ -62,28 +68,78 @@
             text-align: center;
             margin-top: 15px;
         }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .forgot-password a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+            margin-top: 12px;
+        }
     </style>
 </head>
+
 <body>
 
     <div class="login-box">
+
         <h2>ĐĂNG NHẬP</h2>
 
         <form action="${pageContext.request.contextPath}/dang-nhap"
               method="post">
 
             <label>Tên đăng nhập</label>
-            <input type="text" name="tenDangNhap"
-                   placeholder="Nhập tên đăng nhập" required>
+
+            <input type="text"
+                   name="tenDangNhap"
+                   placeholder="Nhập tên đăng nhập"
+                   required>
 
             <label>Mật khẩu</label>
-            <input type="password" name="matKhau"
-                   placeholder="Nhập mật khẩu" required>
+
+            <input type="password"
+                   name="matKhau"
+                   placeholder="Nhập mật khẩu"
+                   required>
 
             <button type="submit">Đăng nhập</button>
+
         </form>
 
-        <div class="error">${message}</div>
+        <div class="error">
+            ${message}
+        </div>
+
+        <!-- Chuc nang quen mat khau -->
+        <div class="forgot-password">
+
+            <a href="${pageContext.request.contextPath}/quen-mat-khau">
+                Quên mật khẩu?
+            </a>
+
+        </div>
+
+        <!-- Thong bao doi mat khau thanh cong -->
+        <div class="success">
+
+            ${param.reset == 'success'
+                ? 'Đổi mật khẩu thành công. Vui lòng đăng nhập lại.'
+                : ''}
+
+        </div>
+
     </div>
 
 </body>
